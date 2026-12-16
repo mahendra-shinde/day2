@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Reset password</title>
+  <script src="/account/action.js" defer></script>
+</head>
+<body data-action="reset">
+<main>
+  <h1>Reset password</h1>
+  <form id="action-form">
+    <label for="password">New password</label>
+    <input id="password" type="password" autocomplete="new-password" required>
+    <button type="submit">Reset password</button>
+  </form>
+  <p id="status" role="status" aria-live="polite"></p>
+</main>
+</body>
+</html>
