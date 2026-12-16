@@ -1,0 +1,257 @@
+# Decision package for SRS §11 / issue #2.
+# This file is a proposal only. Do not load it as runtime policy until the
+# approval fields and all applicable category decisions have been completed.
+schema_version: 1
+status: proposed_not_approved
+source:
+  document: SRS.md
+  version: "1.0"
+  references:
+    - "SRS 1.3"
+    - "SRS 1.5"
+    - "FR-012"
+    - "FR-013"
+    - "FR-018"
+    - "FR-020"
+    - "FR-021"
+    - "FR-025"
+    - "SRS 5.2"
+    - "SRS 6.1"
+    - "BR-002"
+    - "SRS 11"
+approval:
+  status: pending
+  accountable_stakeholders: null
+  decision_date: null
+  decision_record: null
+  launch_market: null
+  note: "Null means unresolved; no stakeholder approval is claimed."
+
+grades:
+  - code: A
+    label: Excellent
+    proposed_definition: >-
+      No notable damage; only negligible cosmetic signs of use under the
+      inspection conditions that stakeholders approve.
+    required_functional_basis: "All approved applicable category-required checks pass."
+    known_functional_limitations_allowed: false
+  - code: B
+    label: Good
+    proposed_definition: >-
+      Visible light-to-moderate cosmetic wear without damage affecting safe
+      operation or intended use.
+    required_functional_basis: "All approved applicable category-required checks pass."
+    known_functional_limitations_allowed: false
+  - code: C
+    label: Fair
+    proposed_definition: >-
+      Obvious/heavier cosmetic wear without damage affecting safe operation
+      or intended use; material defects are itemized and shown.
+    required_functional_basis: "All approved applicable category-required checks pass."
+    known_functional_limitations_allowed: false
+
+condition_states:
+  proposed_values:
+    - refurbished
+    - used
+    - as_is
+  refurbished_claim:
+    required_check_outcomes: all_applicable_approved_checks_pass
+    require_cleaning_and_refurbishment_work_disclosure: true
+  unresolved:
+    - "Whether all proposed states are permitted."
+    - "Disposition of failed, untested, partially tested, or nonfunctional products."
+    - "Allowed state-to-grade combinations and Used/As-is publication gates."
+
+evidence_record:
+  proposed_outcomes:
+    - pass
+    - fail
+    - not_tested
+    - not_applicable
+  proposed_fields:
+    - check_id
+    - outcome
+    - exception_reason
+    - measurement_value
+    - measurement_unit
+    - method
+    - checked_at
+    - evidence_reference
+  applicability_rule: "Record an outcome for every approved applicable check; explain exceptions."
+  unresolved:
+    - "Mandatory evidence artifacts and acceptable formats."
+    - "Test methods, thresholds, units, reviewer qualifications, and re-test triggers."
+    - "Evidence retention and public-versus-internal visibility."
+
+categories:
+  - id: phones_tablets
+    label: "Phones and tablets"
+    status: proposed_category_pending_approval
+    checks:
+      - "Power and boot"
+      - "Display and touch"
+      - "Charging and ports"
+      - "Battery health or measurement, where available"
+      - "Cameras"
+      - "Speakers and microphones"
+      - "Physical buttons"
+      - "Wireless and cellular connectivity, where equipped"
+      - "Sensors and biometrics, where equipped"
+      - "Reset and account-lock state"
+      - "Identifier check, where applicable"
+    defect_disclosures:
+      - "Screen and body damage"
+      - "Battery measurement and method"
+      - "Replaced parts"
+      - "Carrier, network, or lock restrictions"
+      - "Included charger and accessories"
+  - id: laptops_desktops
+    label: "Laptops and desktop computers"
+    status: proposed_category_pending_approval
+    checks:
+      - "Power, boot, and startup"
+      - "Display, where built in"
+      - "Keyboard and pointer"
+      - "Battery and charging, where equipped"
+      - "Storage and memory diagnostics"
+      - "Camera, audio, ports, and wireless/network"
+      - "Operating-system/firmware reset or account-lock state, as applicable"
+    defect_disclosures:
+      - "Screen and case damage"
+      - "Battery measurement and method"
+      - "Replaced components"
+      - "Operating-system/license status, where applicable"
+      - "Included power supply and accessories"
+  - id: monitors_televisions
+    label: "Monitors and televisions"
+    status: proposed_category_pending_approval
+    checks:
+      - "Power"
+      - "Panel and image"
+      - "Controls"
+      - "Each advertised input"
+      - "Audio, where equipped"
+      - "Remote, where supplied"
+      - "Network and smart functions, where advertised"
+    defect_disclosures:
+      - "Visible panel defects"
+      - "Ports or features not working"
+      - "Remote and accessories included"
+      - "Smart/network limitations"
+  - id: cameras_lenses
+    label: "Cameras and lenses"
+    status: proposed_category_pending_approval
+    checks:
+      - "Power"
+      - "Image capture and sensor"
+      - "Focus"
+      - "Shutter and controls"
+      - "Display/viewfinder"
+      - "Lens operation, where included"
+      - "Flash, where equipped"
+      - "Card slot"
+      - "Battery and charging"
+      - "Advertised connectivity"
+    defect_disclosures:
+      - "Sensor and lens marks"
+      - "Focus or shutter limitations"
+      - "Replaced parts"
+      - "Battery measurement, where available"
+      - "Included lens, cap, and accessories"
+  - id: audio_equipment
+    label: "Audio equipment and headphones"
+    status: proposed_category_pending_approval
+    checks:
+      - "Power"
+      - "Each channel and output"
+      - "Speakers and microphones, where equipped"
+      - "Pairing and connectivity"
+      - "Controls"
+      - "Advertised wired inputs and outputs"
+      - "Battery and charging, where equipped"
+    defect_disclosures:
+      - "Channel imbalance, distortion, or other observed defects"
+      - "Battery measurement, where available"
+      - "Included cables and adapters"
+  - id: game_consoles_controllers
+    label: "Game consoles and controllers"
+    status: proposed_category_pending_approval
+    checks:
+      - "Console power and boot"
+      - "Video and audio output"
+      - "Controller inputs and wireless pairing"
+      - "Ports and network"
+      - "Optical drive, where equipped"
+      - "Thermal/fan observations"
+      - "Controller charging, where equipped"
+    defect_disclosures:
+      - "Controller drift or damage"
+      - "Drive or network limitations"
+      - "Replaced parts"
+      - "Included controllers, cables, and accessories"
+  - id: wearables
+    label: "Wearables"
+    status: proposed_category_pending_approval
+    checks:
+      - "Power"
+      - "Display, touch, and controls"
+      - "Pairing"
+      - "Advertised sensors and notification functions"
+      - "Battery and charging"
+      - "Reset and account-lock state"
+    defect_disclosures:
+      - "Display and body damage"
+      - "Sensor exceptions"
+      - "Battery measurement, where available"
+      - "Included band and accessories"
+      - "Account-lock limitations"
+  - id: other_electronics
+    label: "Other electronics / category not yet mapped"
+    status: blocked_pending_category_definition
+    checks: []
+    defect_disclosures: []
+    unresolved:
+      - "Define category, applicable checks, defect prompts, and approval reference before activation."
+
+listing_validation:
+  status: proposed_not_approved
+  proposed_rules:
+    - "Require an enabled approved category, condition state, and grade."
+    - "Do not enable a category until its checks and grade rules are approved."
+    - "Require an outcome and applicable exception reason for each approved category check."
+    - "Do not allow A/B/C where required checks fail, are incomplete, or are not tested."
+    - "For refurbished claims, require all approved applicable checks to pass and require cleaning and refurbishment work disclosures."
+    - "Require known defects, refurbishment work, replaced components, and included accessories to be disclosed."
+    - "Require the applicable warranty and return-policy disclosures defined by approved policy; do not infer coverage or rights from a grade."
+    - "Apply FR-019 restricted visibility and uniqueness rules to identifiers where applicable."
+    - "Audit changes to grade, state, evidence, and disclosures."
+  unresolved:
+    - "Publication gates for Used and As-is."
+    - "Allowed failed/untested outcomes and moderation rules."
+    - "Public versus internal evidence attachments and privacy/retention rules."
+    - "Approved warranty/return terms, required fields, and permitted not-offered values."
+
+product_page:
+  status: proposed_not_approved
+  proposed_presentation:
+    - "Display condition state and grade together, with the approved grade definition."
+    - "Show category-grouped test outcomes and relevant measurements/methods."
+    - "Prominently show material defects, refurbishment work, replaced components, and included accessories."
+    - "Prominently show the applicable warranty and return policy without implying that a grade adds coverage or changes policy."
+    - "Show exceptions instead of hiding failed or untested checks when policy allows the listing."
+    - "Never infer a refurbished claim from a grade."
+    - "Never expose restricted serial/IMEI values."
+  unresolved:
+    - "Approved public evidence and attachment types."
+    - "Exact prominence/layout and translation requirements."
+
+decisions_required:
+  - "Name accountable product, catalog/quality, and compliance stakeholders; record dated approval."
+  - "Approve grade boundaries, inspection conditions, and structural-damage treatment."
+  - "Approve condition states, state-to-grade combinations, and failed/untested/nonfunctional disposition."
+  - "Approve category taxonomy, checks, applicability, methods, artifacts, qualifications, and retest triggers."
+  - "Set measurable category thresholds and units, or approve qualitative criteria."
+  - "Approve disclosure severity, evidence visibility, moderation, and Used/As-is gates."
+  - "Confirm identifier handling, evidence retention, launch-market law, warranty, and return disclosures."
+  - "Define configuration ownership, versioning, and revalidation of existing listings."
