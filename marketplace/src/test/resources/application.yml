@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:marketplace;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;LOCK_TIMEOUT=10000
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  mail:
+    host: localhost
+account:
+  mail-from: test@example.invalid
+  action-base-url: https://example.invalid/account
+  token-minutes: 30
+  password-min-length: 12
+server:
+  servlet:
+    session:
+      cookie:
+        secure: false
+management:
+  health:
+    mail:
+      enabled: false
